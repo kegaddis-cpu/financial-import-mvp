@@ -30,4 +30,5 @@ module.exports=function installSchedules(app,pool){
   }catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}
  }
  app.post('/api/schedules',wrap(save));app.put('/api/schedules/:id',wrap(save));
+ require('./ledger-delete')(app,pool);
 };
