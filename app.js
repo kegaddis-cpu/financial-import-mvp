@@ -187,7 +187,7 @@ app.get('/api/ledger/history',route(async(req,res)=>{
 function validateLedger(body){
  const date=parseDate(body.date);const amount=Number(body.amount);
  const scope=body.scope;const description=cleanText(body.description);const category=cleanText(body.category);
- const property=scope==='personal'?null:cleanText(body.property);
+  const property=scope==='personal'?(cleanText(body.property)==='Brookville Dr'?'Brookville Dr':null):cleanText(body.property);
  const explanation=cleanText(body.explanation);
  const allowed=['Bridgecrossing Dr','Carlton Fields Dr','Blue Plume Ct'];
  if(!date||!['rental','personal'].includes(scope)||!Number.isFinite(amount)||amount===0||Math.abs(amount)>1e10||Math.abs(amount*100-Math.round(amount*100))>0.0001||!description||description.length>200||!category||category.length>80||!explanation||explanation.length>1000||(scope==='rental'&&!allowed.includes(property)))throw Object.assign(new Error('Check date, scope, property, description, category, amount (two decimals), and explanation.'),{status:400});
